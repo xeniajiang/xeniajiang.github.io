@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { getTranslationMetadata } from "@/src/seo/translationMetadata";
 import { ArticleMarkdown } from "@/components/ArticleMarkdown";
 import { TranslationPage } from "@/components/TranslationPage";
 import { selectedWriting } from "@/src/data/siteContent";
@@ -7,10 +7,7 @@ import frameworkSvg from "@/translations/layers-of-gender-framework.en.svg?raw";
 
 const article = selectedWriting[1];
 
-export const metadata: Metadata = {
-  title: article.titleEn,
-  description: article.subtitleEn,
-};
+export const metadata = getTranslationMetadata(article);
 
 export default function LayersOfGenderTranslationPage() {
   return (

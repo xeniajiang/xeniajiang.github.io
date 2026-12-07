@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { getTranslationMetadata } from "@/src/seo/translationMetadata";
 import { ArticleMarkdown } from "@/components/ArticleMarkdown";
 import { TranslationPage } from "@/components/TranslationPage";
 import { selectedWriting } from "@/src/data/siteContent";
@@ -8,10 +8,7 @@ const article = selectedWriting.find(
   (item) => item.id === "imagined-bad-money",
 )!;
 
-export const metadata: Metadata = {
-  title: article.titleEn,
-  description: article.subtitleEn,
-};
+export const metadata = getTranslationMetadata(article);
 
 export default function ImaginedBadMoneyTranslationPage() {
   return (

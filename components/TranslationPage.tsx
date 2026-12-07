@@ -1,5 +1,6 @@
 import type { SelectedWritingItem } from "@/src/data/siteContent";
 import { siteContent } from "@/src/data/siteContent";
+import { getTranslationUrl } from "@/src/seo/translationMetadata";
 import { Header } from "./Header";
 import { TransitionLink } from "./TransitionLink";
 
@@ -28,10 +29,7 @@ export function TranslationPage({
   forthcoming?: boolean;
   deck?: React.ReactNode;
 }) {
-  const articleUrl = new URL(
-    item.translationUrl,
-    siteContent.site.homeMetadata.url,
-  ).href;
+  const articleUrl = getTranslationUrl(item);
   const articleStructuredData = {
     "@context": "https://schema.org",
     "@type": "Article",
