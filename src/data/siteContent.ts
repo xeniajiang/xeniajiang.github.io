@@ -346,6 +346,7 @@ export const contact = {
   email: "xxa.xenia@gmail.com",
   orcid: "https://orcid.org/0009-0002-0618-451X",
   linkedin: "https://www.linkedin.com/in/xenia-jiang/",
+  googleScholar: "https://scholar.google.com/citations?hl=zh-CN&user=oGZ0-6oAAAAJ",
   witchTideUrl: selectedWriting[0].originalUrl,
 } as const;
 
@@ -521,7 +522,7 @@ export const siteContent = {
       conference: "WPATH Scientific Symposium 2026",
       date: "November 7–12, 2026",
       location: "Mexico City, Mexico",
-      status: "Accepted for presentation",
+      status: "Oral presentation",
     },
     {
       number: "02",
@@ -529,7 +530,7 @@ export const siteContent = {
       conference: "American Anthropological Association Annual Meeting 2026",
       date: "November 18–22, 2026",
       location: "St. Louis, Missouri, USA",
-      status: "Accepted for presentation",
+      status: "Oral presentation",
     },
     {
       number: "03",
@@ -537,7 +538,7 @@ export const siteContent = {
       conference: "International Conference on Gender and Sexuality 2026",
       date: "December 1–2, 2026",
       location: "Hong Kong Baptist University, Hong Kong",
-      status: "Accepted for presentation",
+      status: "Oral presentation",
     },
     {
       number: "04",
@@ -545,7 +546,7 @@ export const siteContent = {
       conference: "XXI ISA World Congress of Sociology",
       date: "July 4–10, 2027",
       location: "Gwangju, Republic of Korea",
-      status: "Submitted",
+      status: "Accepted for oral presentation",
     },
     {
       number: "05",
@@ -553,7 +554,7 @@ export const siteContent = {
       conference: "XXI ISA World Congress of Sociology",
       date: "July 4–10, 2027",
       location: "Gwangju, Republic of Korea",
-      status: "Submitted",
+      status: "Accepted for oral presentation",
     },
   ] satisfies ConferenceItem[],
   researchAgendas: [
@@ -647,6 +648,11 @@ export const siteContent = {
         href: `mailto:${contact.email}`,
       },
       { label: "ORCID", value: "0009-0002-0618-451X", href: contact.orcid },
+      {
+        label: "Google Scholar",
+        value: "Xenia Jiang",
+        href: contact.googleScholar,
+      },
       {
         label: "LinkedIn",
         value: "Xenia Jiang",

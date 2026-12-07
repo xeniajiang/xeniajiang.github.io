@@ -65,7 +65,7 @@ const profileStructuredData = {
       "@type": "CollegeOrUniversity",
       name: siteContent.person.institution,
     },
-    sameAs: [contact.orcid, contact.linkedin],
+    sameAs: [contact.orcid, contact.linkedin, contact.googleScholar],
   },
 };
 

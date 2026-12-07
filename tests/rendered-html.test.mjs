@@ -2,6 +2,17 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+const personSameAs =
+  /"sameAs":\["https:\/\/orcid\.org\/0009-0002-0618-451X","https:\/\/www\.linkedin\.com\/in\/xenia-jiang\/","https:\/\/scholar\.google\.com\/citations\?hl=zh-CN&user=oGZ0-6oAAAAJ"\]/;
+
+const conferenceStatuses = [
+  "Oral presentation",
+  "Oral presentation",
+  "Oral presentation",
+  "Accepted for oral presentation",
+  "Accepted for oral presentation",
+];
+
 async function render(pathname = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
@@ -70,9 +81,10 @@ test("server-renders the academic homepage structure", async () => {
     html,
     /"description":"Xenia Jiang \(姜浸月\) is a sociology and gender researcher at Peking University and the independent writer behind WitchTide \(巫语潮信\)\."/,
   );
+  assert.match(html, personSameAs);
   assert.match(
     html,
-    /"sameAs":\["https:\/\/orcid\.org\/0009-0002-0618-451X","https:\/\/www\.linkedin\.com\/in\/xenia-jiang\/"\]/,
+    /<dt>Google Scholar<\/dt><dd><a\b[^>]*href="https:\/\/scholar\.google\.com\/citations\?hl=zh-CN&amp;user=oGZ0-6oAAAAJ"/,
   );
   assert.match(
     html,
@@ -102,9 +114,9 @@ test("server-renders the academic homepage structure", async () => {
   assert.match(html, /December 1–2, 2026/);
   assert.match(html, /July 4–10, 2027/);
   assert.match(html, /Gwangju, Republic of Korea/);
-  assert.equal(
-    (html.match(/class="conference-status">Submitted<\/p>/g) ?? []).length,
-    2,
+  assert.deepEqual(
+    [...html.matchAll(/class="conference-status">([^<]+)<\/p>/g)].map((match) => match[1]),
+    conferenceStatuses,
   );
   assert.match(html, /Same Expression, Opposite Associations/);
   assert.match(
@@ -509,9 +521,10 @@ test("server-renders the linear indexable profile page", async () => {
   );
   assert.match(html, /"@type":"ProfilePage"/);
   assert.match(html, /"@id":"https:\/\/xeniajiang\.github\.io\/#person"/);
-  assert.match(
-    html,
-    /"sameAs":\["https:\/\/orcid\.org\/0009-0002-0618-451X","https:\/\/www\.linkedin\.com\/in\/xenia-jiang\/"\]/,
+  assert.match(html, personSameAs);
+  assert.deepEqual(
+    [...html.matchAll(/class="profile-conference-status">([^<]+)<\/p>/g)].map((match) => match[1]),
+    conferenceStatuses,
   );
   assert.doesNotMatch(
     html,
